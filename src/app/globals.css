@@ -1,0 +1,309 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Light & Dark themes
+   A refined, agency-grade palette: deep ink + electric violet/indigo
+   accent, with a champagne-gold highlight for premium accents.
+   ════════════════════════════════════════════════════════════════ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+
+    --primary: 256 90% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 12%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 42%;
+
+    --accent: 256 90% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --gold: 38 92% 50%;
+    --gold-foreground: 240 10% 8%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 256 90% 58%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 240 16% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 14% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 16% 5%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 256 95% 68%;
+    --primary-foreground: 240 16% 4%;
+
+    --secondary: 240 9% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 9% 12%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 256 95% 68%;
+    --accent-foreground: 240 16% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --gold: 42 96% 58%;
+    --gold-foreground: 240 16% 4%;
+
+    --border: 240 8% 16%;
+    --input: 240 8% 18%;
+    --ring: 256 95% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis is driving the scroll — disable native smooth when active. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1,
+      'ss01' 1;
+  }
+
+  ::selection {
+    @apply bg-primary/25 text-foreground;
+  }
+
+  /* Refined custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: hsl(var(--muted-foreground) / 0.35);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.55);
+    background-clip: padding-box;
+  }
+
+  /* Honour reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   COMPONENT-LEVEL UTILITIES — the premium toolkit
+   ════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* Section vertical rhythm */
+  .section {
+    @apply relative py-24 sm:py-28 lg:py-32;
+  }
+
+  /* Glassmorphism surfaces */
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+  .glass-strong {
+    background: hsl(var(--card) / 0.6);
+    @apply border border-border/60 backdrop-blur-2xl;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-br from-foreground via-foreground to-foreground/50 bg-clip-text text-transparent;
+  }
+  .text-gradient-primary {
+    background-image: linear-gradient(
+      110deg,
+      hsl(var(--primary)),
+      hsl(286 90% 65%),
+      hsl(var(--gold))
+    );
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Animated conic gradient border wrapper */
+  .gradient-border {
+    position: relative;
+    border-radius: var(--radius);
+    background: hsl(var(--card));
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      130deg,
+      hsl(var(--primary) / 0.6),
+      transparent 40%,
+      transparent 60%,
+      hsl(var(--gold) / 0.5)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Spotlight / radial hover sheen used on premium cards */
+  .card-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(var(--primary) / 0.12),
+      transparent 60%
+    );
+  }
+  .card-spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Subtle grid backdrop */
+  .bg-grid {
+    background-image: var(--tw-bg-grid, theme('backgroundImage.grid-pattern'));
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      #000 40%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      #000 40%,
+      transparent 100%
+    );
+  }
+
+  /* Section eyebrow label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-border/70 bg-secondary/50 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground backdrop-blur;
+  }
+
+  /* Marquee fade edges */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .perspective {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  /* Hide the native cursor when our custom cursor is active (pointer devices) */
+  .custom-cursor-active {
+    cursor: none;
+  }
+
+  /* Animated aurora background */
+  .aurora {
+    background: linear-gradient(
+      120deg,
+      hsl(var(--primary) / 0.18),
+      hsl(286 90% 60% / 0.14),
+      hsl(var(--gold) / 0.12),
+      hsl(var(--primary) / 0.18)
+    );
+    background-size: 300% 300%;
+    @apply animate-aurora-shift;
+  }
+}
