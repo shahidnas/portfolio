@@ -115,26 +115,7 @@ export function Contact() {
               })}
             </motion.div>
 
-            {/* Socials */}
-            <Reveal>
-              <p className="mb-3 text-sm font-medium text-muted-foreground">
-                Connect with me
-              </p>
-              <div className="flex items-center gap-3">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex size-12 items-center justify-center rounded-2xl border border-border bg-card/40 text-muted-foreground backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
-                  >
-                    <social.icon className="size-5" />
-                  </a>
-                ))}
-              </div>
-            </Reveal>
+        
 
             {/* FAQ */}
             <Reveal>

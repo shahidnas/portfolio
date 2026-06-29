@@ -1,14 +1,6 @@
 import Link from 'next/link';
 import { Sparkles, Mail, Phone, MapPin } from 'lucide-react';
-import { FaLinkedinIn, FaGithub, FaUpwork, FaXTwitter } from 'react-icons/fa6';
 import { siteConfig, socialLinks, footerNav } from '@/config/site';
-
-const socials = [
-  { label: 'LinkedIn', href: socialLinks.linkedin, icon: FaLinkedinIn },
-  { label: 'GitHub', href: socialLinks.github, icon: FaGithub },
-  { label: 'Upwork', href: socialLinks.upwork, icon: FaUpwork },
-  { label: 'Twitter', href: socialLinks.twitter, icon: FaXTwitter },
-];
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -88,24 +80,10 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-center gap-6 border-t border-border pt-8 sm:flex-row">
           <p className="text-sm text-muted-foreground">
             © {year} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-3">
-            {socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex size-10 items-center justify-center rounded-full border border-border bg-background/50 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
-              >
-                <social.icon className="size-4" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </footer>
